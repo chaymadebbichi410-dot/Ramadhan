@@ -1,0 +1,390 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#d98bb5">
+    <meta name="description" content="تطبيق رمضان للقرآن والعبادة والأذكار">
+    <title>Ramadhan | رمضان</title>
+
+    <link rel="manifest" href="./manifest.json">
+    <link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+
+<header class="header">
+    <h1>🌙 Ramadhan</h1>
+    <p>رمضان شهر القرآن والرحمة والبركة</p>
+
+    <button id="installButton"
+        onclick="installRamadhan()"
+        style="display:none">
+        📲 تثبيت التطبيق
+    </button>
+</header>
+
+<nav class="navigation">
+    <button onclick="showSection('home')">🏠 الرئيسية</button>
+    <button onclick="showSection('quran')">📖 القرآن</button>
+    <button onclick="showSection('prayer')">🕌 الصلاة</button>
+    <button onclick="showSection('daily')">🌸 أعمالي</button>
+    <button onclick="showSection('adhkar')">🤍 الأذكار</button>
+    <button onclick="showSection('duas')">🤲 الأدعية</button>
+    <button onclick="showSection('fasting')">🌙 الصيام</button>
+    <button onclick="showSection('calendar')">📅 التقويم</button>
+    <button onclick="showSection('quiz')">🧠 المسابقة</button>
+    <button onclick="showSection('tasbih')">📿 السبحة</button>
+</nav>
+
+<main>
+
+<!-- الرئيسية -->
+<section id="home" class="page active">
+
+    <div class="hero">
+        <h2>رمضان مبارك 🌙</h2>
+        <p>اللهم بلغنا رمضان وأعنا فيه على الصيام والقيام</p>
+        <div id="hijriDate">جاري تحميل التاريخ الهجري...</div>
+    </div>
+
+    <div class="card">
+        <h2>🌷 مرحباً بك في تطبيق رمضان</h2>
+        <p>مساحتك اليومية للقرآن والذكر والعبادة.</p>
+        <p id="homeProgress">ابدئي رحلتك الرمضانية اليوم.</p>
+    </div>
+
+    <div class="card">
+        <h2>📖 تقدّم ختمة القرآن</h2>
+        <p id="homeQuranProgress">0 من 30 جزءاً</p>
+    </div>
+
+    <div class="card">
+        <h2>✨ تذكير اليوم</h2>
+        <p>لا تنسي وردك من القرآن وأذكارك وصلواتك.</p>
+    </div>
+
+</section>
+
+<!-- القرآن -->
+<section id="quran" class="page">
+
+    <h2>📖 القرآن الكريم</h2>
+
+    <div class="card">
+        <h3>ختمة القرآن في 30 يوماً</h3>
+        <p>اضغطي على الجزء بعد إتمام قراءته.</p>
+
+        <div id="parts"></div>
+        <p id="quranProgress">أتممتِ 0 من 30 جزءاً</p>
+    </div>
+
+    <div class="card">
+        <h3>المصحف الشريف</h3>
+
+        <label for="surahSelect">اختاري السورة:</label>
+
+        <select id="surahSelect">
+            <option value="">جاري تحميل السور...</option>
+        </select>
+
+        <div id="surahInfo"></div>
+
+        <div id="quranReader" class="quran-reader">
+            اختاري سورة للقراءة 🌸
+        </div>
+
+        <button id="previousSurah">السورة السابقة</button>
+        <button id="nextSurah">السورة التالية</button>
+    </div>
+
+</section>
+
+<!-- الصلاة -->
+<section id="prayer" class="page">
+
+    <h2>🕌 مواقيت الصلاة</h2>
+
+    <div class="card">
+        <h3>🌍 اختاري موقعك في تونس</h3>
+
+        <label for="wilaya">الولاية:</label>
+
+        <select id="wilaya" onchange="updateCities()">
+            <option value="Tunis">تونس</option>
+            <option value="Ariana">أريانة</option>
+            <option value="Ben Arous">بن عروس</option>
+            <option value="Manouba">منوبة</option>
+            <option value="Nabeul">نابل</option>
+            <option value="Zaghouan">زغوان</option>
+            <option value="Bizerte">بنزرت</option>
+            <option value="Beja">باجة</option>
+            <option value="Jendouba">جندوبة</option>
+            <option value="Kef">الكاف</option>
+            <option value="Siliana">سليانة</option>
+            <option value="Sousse">سوسة</option>
+            <option value="Monastir">المنستير</option>
+            <option value="Mahdia">المهدية</option>
+            <option value="Sfax">صفاقس</option>
+            <option value="Kairouan">القيروان</option>
+            <option value="Kasserine">القصرين</option>
+            <option value="Sidi Bouzid">سيدي بوزيد</option>
+            <option value="Gabes">قابس</option>
+            <option value="Medenine">مدنين</option>
+            <option value="Tataouine">تطاوين</option>
+            <option value="Gafsa">قفصة</option>
+            <option value="Tozeur">توزر</option>
+            <option value="Kebili">قبلي</option>
+        </select>
+
+        <label for="city">المدينة أو المعتمدية:</label>
+
+        <select id="city">
+            <option value="Tunis">تونس</option>
+        </select>
+
+        <button onclick="loadPrayerTimes()">
+            🌸 تحديث مواقيت الصلاة
+        </button>
+
+        <button onclick="detectUserLocation()">
+            📍 تحديد موقعي تلقائياً
+        </button>
+
+        <p id="prayerDate"></p>
+    </div>
+
+    <div class="card countdown-card">
+        <h3>⏳ الصلاة القادمة</h3>
+        <p id="nextPrayerName">جاري حساب الصلاة القادمة...</p>
+        <div id="prayerCountdown">--:--:--</div>
+        <p id="nextPrayerTime"></p>
+    </div>
+
+    <div class="card">
+        <h3>🕌 مواقيت الصلوات اليوم</h3>
+        <div id="prayerTimes">جاري تحميل المواقيت...</div>
+    </div>
+
+    <div class="card">
+        <h3>🔔 إعدادات الأذان</h3>
+
+        <p>فعّلي الأذان حتى يتمكّن التطبيق من تشغيله عند دخول وقت الصلاة.</p>
+
+        <button id="enableAdhanButton" onclick="enableAdhan()">
+            🔔 تفعيل الأذان
+        </button>
+
+        <p id="adhanStatus">الأذان غير مفعّل.</p>
+
+        <button onclick="testAdhan()">▶️ تجربة صوت الأذان</button>
+        <button onclick="disableAdhan()">إيقاف الأذان</button>
+
+        <audio id="adhanAudio" src="./adhan.ogg" preload="auto"></audio>
+    </div>
+
+    <div class="card">
+        <h3>🌙 جدول مواقيت رمضان والإمساك</h3>
+
+        <p>يعرض لك أيام رمضان مع وقت الإمساك والفجر والمغرب.</p>
+
+        <button onclick="loadRamadanSchedule()">
+            تحديث جدول رمضان
+        </button>
+
+        <div id="ramadanSchedule">
+            اضغطي على تحديث جدول رمضان لتحميل المواقيت.
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>🤍 فضل الصلاة</h3>
+        <p>حافظي على صلواتك في أوقاتها، واجعلي الصلاة نور يومك.</p>
+    </div>
+
+</section>
+
+<!-- الأعمال اليومية -->
+<section id="daily" class="page">
+
+    <h2>🌸 أعمالي اليومية</h2>
+
+    <div class="card">
+        <h3>قائمة أعمال اليوم</h3>
+        <p>ضعي علامة عند إتمام كل عمل.</p>
+
+        <div id="dailyTasks"></div>
+        <p id="dailyProgress"></p>
+
+        <button onclick="resetDailyTasks()">تصفير أعمال اليوم</button>
+    </div>
+
+    <div class="card">
+        <h3>⏰ تذكير قراءة القرآن</h3>
+
+        <label for="readingTime">اختاري وقت التذكير:</label>
+        <input type="time" id="readingTime">
+
+        <button onclick="saveReminder()">حفظ التذكير</button>
+
+        <p id="reminderStatus"></p>
+
+        <div id="alarmBox" style="display:none">
+            <h3>🌙 حان وقت قراءة القرآن</h3>
+            <p>لا تنسي وردك اليومي.</p>
+            <button onclick="stopAlarm()">إيقاف التذكير</button>
+        </div>
+    </div>
+
+</section>
+
+<!-- الأذكار -->
+<section id="adhkar" class="page">
+
+    <h2>🤍 الأذكار</h2>
+
+    <div class="card">
+        <h3>☀️ أذكار الصباح</h3>
+        <div id="morning"></div>
+    </div>
+
+    <div class="card">
+        <h3>🌙 أذكار المساء</h3>
+        <div id="evening"></div>
+    </div>
+
+</section>
+
+<!-- الأدعية -->
+<section id="duas" class="page">
+
+    <h2>🤲 الأدعية</h2>
+
+    <div class="card">
+        <h3>أدعية متنوعة</h3>
+        <div id="duaList"></div>
+    </div>
+
+</section>
+
+<!-- الصيام -->
+<section id="fasting" class="page">
+
+    <h2>🌙 الصيام</h2>
+
+    <div class="card">
+        <h3>أنواع الصيام</h3>
+
+        <div class="info-card">
+            <h4>صيام رمضان</h4>
+            <p>صيام شهر رمضان فريضة على المسلم المستطيع.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>صيام الاثنين والخميس</h4>
+            <p>من صيام التطوع المستحب.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>الأيام البيض</h4>
+            <p>الثالث عشر والرابع عشر والخامس عشر من الشهر الهجري.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>يوم عرفة</h4>
+            <p>صيامه مستحب لغير الحاج.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>يوم عاشوراء</h4>
+            <p>اليوم العاشر من شهر محرّم، ويستحب صيام يوم قبله أو بعده.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>ستة أيام من شوال</h4>
+            <p>صيام ستة أيام من شهر شوال بعد رمضان.</p>
+        </div>
+
+        <div class="info-card">
+            <h4>قضاء الصيام</h4>
+            <p>من أفطر أياماً من رمضان لعذر فعليه قضاؤها حسب أحكام الصيام.</p>
+        </div>
+
+        <p><strong>تنبيه:</strong> لا يجوز صيام يوم عيد الفطر أو عيد الأضحى، ولا أيام التشريق.</p>
+    </div>
+
+</section>
+
+<!-- التقويم -->
+<section id="calendar" class="page">
+
+    <h2>📅 التقويم الهجري</h2>
+
+    <div class="card">
+        <h3>تاريخ اليوم الهجري</h3>
+        <p id="hijriDate">جاري تحميل التاريخ...</p>
+    </div>
+
+    <div class="card">
+        <h3>مناسبات إسلامية</h3>
+
+        <ul>
+            <li>1 رمضان: بداية شهر رمضان.</li>
+            <li>17 رمضان: ذكرى غزوة بدر.</li>
+            <li>27 رمضان: ليلة يُرجى أن تكون ليلة القدر عند كثير من الناس، لكن ليلة القدر تُلتمس في العشر الأواخر.</li>
+            <li>1 شوال: عيد الفطر.</li>
+            <li>10 ذو الحجة: عيد الأضحى.</li>
+        </ul>
+
+        <p>تختلف تواريخ المناسبات حسب ثبوت بداية الأشهر الهجرية.</p>
+    </div>
+
+</section>
+
+<!-- المسابقة -->
+<section id="quiz" class="page">
+
+    <h2>🧠 المسابقة الإسلامية</h2>
+
+    <div class="card">
+        <div id="quizArea"></div>
+        <p id="quizResult"></p>
+
+        <button onclick="startQuiz()">ابدئي المسابقة من جديد</button>
+    </div>
+
+</section>
+
+<!-- السبحة -->
+<section id="tasbih" class="page">
+
+    <h2>📿 السبحة الإلكترونية</h2>
+
+    <div class="card">
+        <p>سبّحي بكل ذكر 33 مرة.</p>
+
+        <div id="tasbihList"></div>
+        <p id="tasbihMessage"></p>
+
+        <button onclick="resetAllTasbih()">إعادة ضبط الأذكار</button>
+    </div>
+
+    <div class="card">
+        <h3>دعاء بعد التسبيح</h3>
+        <p>اللهم أعني على ذكرك وشكرك وحسن عبادتك.</p>
+    </div>
+
+</section>
+
+</main>
+
+<footer>
+    <p>🌙 Ramadhan © 2026</p>
+    <p>اللهم اجعل هذا الشهر شهر خير وبركة</p>
+</footer>
+
+<script src="./app.js"></script>
+
+</body>
+</html>

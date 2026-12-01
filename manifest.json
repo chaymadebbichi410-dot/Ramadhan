@@ -1,0 +1,28 @@
+
+{
+  "name": "Ramadhan | رمضان",
+  "short_name": "Ramadhan",
+  "description": "تطبيقك اليومي للقرآن والعبادة في رمضان",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fff5fa",
+  "theme_color": "#d98bb5",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-912.png",
+      "sizes": "912x912",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

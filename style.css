@@ -1,0 +1,547 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --pink: #d995bb;
+  --pink-light: #fceaf3;
+  --purple: #9d83bd;
+  --purple-light: #f0eafa;
+  --white: #ffffff;
+  --background: #fff9fc;
+  --text: #59465f;
+  --muted: #99869d;
+  --border: #f0e2ed;
+  --shadow: 0 8px 25px rgba(145, 104, 153, 0.10);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Cairo', sans-serif;
+  background: var(--background);
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 18px 7%;
+  background: white;
+  box-shadow: var(--shadow);
+}
+
+.logo {
+  width: 55px;
+  height: 55px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #f9dce9, #e8ddf5);
+  display: grid;
+  place-items: center;
+  color: #936b9f;
+  font-size: 35px;
+}
+
+.header h1 {
+  color: #a16f9d;
+  font-size: 25px;
+}
+
+.header p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* HERO */
+
+.hero {
+  margin: 30px auto;
+  max-width: 1100px;
+  padding: 45px 30px;
+  border-radius: 28px;
+  text-align: center;
+  background: linear-gradient(120deg, #f9e3ef, #eee6f8);
+  box-shadow: var(--shadow);
+}
+
+.hero h2 {
+  font-size: 29px;
+  color: #765779;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  color: #927b96;
+  margin-bottom: 20px;
+}
+
+.hero button {
+  background: linear-gradient(120deg, #d58db5, #9b80ba);
+  color: white;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* NAVIGATION */
+
+.navigation {
+  max-width: 1150px;
+  margin: auto;
+  padding: 12px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.navigation button {
+  background: white;
+  color: #92789a;
+  border: 1px solid var(--border);
+  padding: 9px 17px;
+  border-radius: 13px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: 0.2s;
+}
+
+.navigation button:hover {
+  background: var(--purple-light);
+  color: #805d94;
+  transform: translateY(-2px);
+}
+
+/* MAIN */
+
+main {
+  max-width: 1100px;
+  margin: 20px auto;
+  padding: 0 18px;
+}
+
+.page {
+  display: none;
+  animation: appear 0.3s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+h2 {
+  color: #89658f;
+  margin-bottom: 18px;
+}
+
+h3 {
+  color: #9a719c;
+  margin-bottom: 10px;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.card {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  margin-bottom: 15px;
+}
+
+.card p {
+  margin: 8px 0;
+  color: var(--muted);
+}
+
+.card button {
+  background: var(--pink-light);
+  color: #a16d98;
+  border: none;
+  border-radius: 12px;
+  padding: 9px 17px;
+  margin-top: 10px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* INPUTS */
+
+input {
+  font-family: inherit;
+  border: 1px solid #ead9e8;
+  background: #fffafd;
+  color: var(--text);
+  padding: 11px;
+  border-radius: 12px;
+  margin: 8px 5px;
+  outline: none;
+}
+
+input:focus {
+  border-color: var(--purple);
+}
+
+/* QURAN PARTS */
+
+.parts {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+
+.part {
+  background: #f8edf5;
+  border: 1px solid #efddec;
+  border-radius: 12px;
+  padding: 12px 5px;
+  color: #906c99;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.part.done {
+  background: #e5f3e8;
+  border-color: #c8e3ce;
+  color: #578765;
+}
+
+/* PRAYER TIMES */
+
+.prayer-time {
+  display: inline-block;
+  background: var(--purple-light);
+  color: #80648e;
+  border-radius: 14px;
+  padding: 15px;
+  margin: 7px;
+  min-width: 100px;
+  text-align: center;
+}
+
+/* REMINDER */
+
+#reminderStatus {
+  color: #8d7195;
+  margin: 12px 0;
+}
+
+.alarm {
+  background: #fff0f5;
+  border: 1px solid #efc8dc;
+  padding: 20px;
+  border-radius: 18px;
+  text-align: center;
+  margin: 20px 0;
+}
+
+.alarm h3 {
+  color: #b56f9b;
+}
+
+.alarm button {
+  background: #b77ba6;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 12px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* DAILY TASKS */
+
+#dailyTasks {
+  display: grid;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.task {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 11px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ADHKAR AND DUAS */
+
+.dhikr, .dua {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 17px;
+  padding: 20px;
+  margin: 12px 0;
+  box-shadow: var(--shadow);
+  color: #765c7d;
+  font-size: 18px;
+  line-height: 2;
+}
+
+.dhikr button, .dua button {
+  display: block;
+  background: var(--pink-light);
+  color: #a16d98;
+  border: none;
+  border-radius: 12px;
+  padding: 8px 17px;
+  margin-top: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+/* QUIZ */
+
+#quizArea {
+  background: white;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--shadow);
+}
+
+.quiz-option {
+  display: block;
+  width: 100%;
+  text-align: right;
+  background: #f8eff7;
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 12px;
+  margin: 9px 0;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.quiz-option:hover {
+  background: #eee3f5;
+}
+
+/* TASBIH */
+
+#counter {
+  font-size: 65px;
+  font-weight: bold;
+  color: #a27bb1;
+  text-align: center;
+  margin: 20px;
+}
+
+#tasbih button {
+  display: block;
+  margin: 12px auto;
+  padding: 13px 25px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(120deg, #d58db5, #9b80ba);
+  color: white;
+  font-family: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+  background: linear-gradient(120deg, #f8e6f0, #eee7f6);
+  text-align: center;
+  padding: 28px 15px;
+  margin-top: 40px;
+  color: #8d7195;
+}
+
+footer h3 {
+  font-size: 23px;
+  color: #936b9e;
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .hero {
+    margin: 15px;
+    padding: 30px 15px;
+  }
+
+  .hero h2 {
+    font-size: 23px;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+
+  .parts {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .navigation {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+
+  .navigation button {
+    white-space: nowrap;
+  }
+
+  main {
+    padding: 0 12px;
+  }
+}
+/* =====================================
+   مواقيت الصلاة - Ramadhan
+===================================== */
+
+.countdown-card {
+    text-align: center;
+    background: linear-gradient(135deg, #fce4f1, #eee4ff);
+}
+
+#prayerCountdown {
+    font-size: 35px;
+    font-weight: bold;
+    color: #884b83;
+    direction: ltr;
+    margin: 15px 0;
+}
+
+#nextPrayerName {
+    font-size: 20px;
+    font-weight: bold;
+    color: #75445f;
+}
+
+#nextPrayerTime {
+    color: #765c79;
+}
+
+#prayerTimes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.prayer-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 9px;
+    padding: 18px 10px;
+    border-radius: 16px;
+    background: #fff0f7;
+    border: 1px solid #f3cce0;
+}
+
+.prayer-card strong {
+    color: #874d78;
+}
+
+.prayer-card span {
+    font-size: 20px;
+    font-weight: bold;
+    color: #69416d;
+    direction: ltr;
+}
+
+#adhanStatus {
+    color: #87527d;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+#ramadanSchedule {
+    margin-top: 18px;
+    overflow-x: auto;
+}
+
+.ramadan-table {
+    min-width: 360px;
+    border: 1px solid #edc9df;
+    border-radius: 13px;
+    overflow: hidden;
+}
+
+.ramadan-row {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr 1fr;
+    gap: 5px;
+    align-items: center;
+    text-align: center;
+    padding: 12px 5px;
+    border-bottom: 1px solid #f2dfeb;
+    background: #fffafd;
+}
+
+.ramadan-row:last-child {
+    border-bottom: none;
+}
+
+.ramadan-header {
+    background: #f4d9e9;
+    color: #75445f;
+}
+
+.ramadan-row span {
+    font-size: 14px;
+    color: #654b65;
+}
+
+.ramadan-note {
+    font-size: 13px;
+    line-height: 1.8;
+    color: #806b80;
+    margin-top: 14px;
+}
+
+#prayer button,
+#ramadanSchedule button {
+    margin: 6px 3px;
+}
+
+@media (max-width: 480px) {
+    #prayerCountdown {
+        font-size: 29px;
+    }
+
+    .ramadan-row {
+        padding: 10px 3px;
+    }
+
+    .ramadan-row span,
+    .ramadan-row strong {
+        font-size: 12px;
+    }
+}
